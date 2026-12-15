@@ -1,7 +1,0 @@
-AuthName "corpora.ge statistics"
-AuthType Basic
-AuthUserFile /home/corpora/.stats-htpasswd
-require valid-user
-<Files .stats-htpasswd>
-deny from all
-</Files>
