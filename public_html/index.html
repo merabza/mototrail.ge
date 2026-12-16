@@ -1,65 +1,358 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ka">
 <head>
-	<title>TITLE</title>
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="UTF-8">
-	
-	
-	<!-- Font -->
-	
-	<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700%7CPoppins:400,500" rel="stylesheet">
-	
-	
-	<link href="common-css/ionicons.css" rel="stylesheet">
-	
-	
-	<link rel="stylesheet" href="common-css/jquery.classycountdown.css" />
-		
-	<link href="06-comming-soon/css/styles.css" rel="stylesheet">
-	
-	<link href="06-comming-soon/css/responsive.css" rel="stylesheet">
-	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>mototrail.ge — მოტომოგზაურობების გაზიარება</title>
+	<meta name="description" content="მოტომოყვარულების საიტი, სადაც რაიდების გამოცდილებას ერთმანეთს უზიარებთ: მარშრუტებს, ადგილებს, ფოტოებს და შთაბეჭდილებებს. mototrail.ge მზადების პროცესშია.">
+
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://mototrail.ge/">
+	<meta property="og:title" content="mototrail.ge — მოტომოგზაურობების გაზიარება">
+	<meta property="og:description" content="მოტომოყვარულების საიტი, სადაც რაიდების გამოცდილებას ერთმანეთს უზიარებთ: მარშრუტებს, ადგილებს, ფოტოებს და შთაბეჭდილებებს. mototrail.ge მზადების პროცესშია.">
+	<meta property="og:locale" content="ka_GE">
+
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+	<style>
+		:root {
+			--bg: #F6F4EF;
+			--surface: #FFFFFF;
+			--ink: #1B1A17;
+			--muted: #57544C;
+			--line: #E4DFD4;
+			--line-strong: #CFC8B8;
+			--road: #ECE5D7;
+			--accent: #E4572E;
+			--accent-strong: #C2401B;
+			--accent-ink: #A63614;
+			--accent-soft: #FBE7DF;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: 'Noto Sans Georgian', 'Segoe UI', system-ui, sans-serif;
+		}
+
+		header {
+			padding: 24px clamp(20px, 4vw, 56px) 4px;
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 22px;
+			font-weight: 800;
+			letter-spacing: -0.01em;
+		}
+
+		.mark { width: 30px; height: 30px; fill: var(--accent-strong); }
+		.mark-road { fill: none; stroke: #FFFFFF; stroke-width: 2.4; stroke-linecap: round; }
+		.brand .hl { color: var(--accent-strong); }
+		.brand .tld { color: var(--muted); font-weight: 500; }
+
+		/* მარშრუტის ზოლი: წერტილოვანი გზა გაჩერებებით */
+		.trail {
+			display: block;
+			width: 100%;
+			height: clamp(96px, 12vw, 170px);
+		}
+
+		.trail .road {
+			fill: none;
+			stroke: var(--road);
+			stroke-width: 22;
+			stroke-linecap: round;
+		}
+
+		.trail .dots {
+			fill: none;
+			stroke: var(--accent);
+			stroke-width: 6;
+			stroke-linecap: round;
+			stroke-dasharray: 0 16;
+			animation: ride 1.4s linear infinite;
+		}
+
+		@keyframes ride {
+			to { stroke-dashoffset: -16; }
+		}
+
+		.pin-shadow { fill: rgba(27, 26, 23, 0.14); }
+		.pin-body { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+		.pin-dot { fill: var(--accent); }
+		.pin-end .pin-body { fill: var(--accent); stroke: var(--accent-strong); }
+		.pin-end .pin-dot { fill: var(--surface); }
+
+		main {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 8px 20px 40px;
+			text-align: center;
+		}
+
+		.badge {
+			padding: 6px 14px;
+			border-radius: 999px;
+			background: var(--accent-soft);
+			color: var(--accent-ink);
+			font-size: 14px;
+			font-weight: 700;
+		}
+
+		h1 {
+			margin: 18px 0 0;
+			font-size: clamp(34px, 5.6vw, 64px);
+			line-height: 1.12;
+			font-weight: 800;
+			letter-spacing: -0.015em;
+			text-wrap: balance;
+		}
+
+		.lead {
+			margin: 18px 0 0;
+			max-width: 640px;
+			font-size: clamp(17px, 1.6vw, 20px);
+			line-height: 1.65;
+			color: var(--muted);
+			text-wrap: pretty;
+		}
+
+		/* საიტის ორი რეჟიმი */
+		.modes {
+			width: min(880px, 100%);
+			margin-top: 44px;
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+			text-align: left;
+		}
+
+		.mode {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 24px;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 20px;
+			box-shadow: 0 10px 30px rgba(27, 26, 23, 0.06);
+		}
+
+		.icon {
+			display: grid;
+			place-items: center;
+			width: 48px;
+			height: 48px;
+			margin-bottom: 14px;
+			border-radius: 14px;
+			background: var(--accent-soft);
+			color: var(--accent-ink);
+		}
+
+		.icon svg {
+			width: 26px;
+			height: 26px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.8;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.mode h2 {
+			margin: 0;
+			font-size: 22px;
+			font-weight: 800;
+		}
+
+		.when {
+			margin: 4px 0 0;
+			font-size: 14px;
+			font-weight: 700;
+			color: var(--accent-ink);
+		}
+
+		.mode .text {
+			flex: 1;
+			margin: 10px 0 18px;
+			font-size: 16px;
+			line-height: 1.6;
+			color: var(--muted);
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 12px 20px;
+			border: 2px solid transparent;
+			border-radius: 12px;
+			font: inherit;
+			font-size: 16px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: background 0.15s, border-color 0.15s, transform 0.1s;
+		}
+
+		.btn:active { transform: translateY(1px); }
+		.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+		.btn-primary { background: var(--accent-strong); color: #FFFFFF; }
+		.btn-primary:hover { background: var(--accent-ink); }
+
+		.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+		.btn-ghost:hover { border-color: var(--ink); }
+
+		.en {
+			margin: 40px 0 0;
+			max-width: 580px;
+			padding-top: 20px;
+			border-top: 1px solid var(--line);
+			font-size: 15px;
+			line-height: 1.6;
+			color: var(--muted);
+		}
+
+		footer {
+			padding: 20px;
+			text-align: center;
+			font-size: 14px;
+			color: var(--muted);
+		}
+
+		/* „მალე“ შეტყობინება */
+		.toast {
+			position: fixed;
+			left: 50%;
+			bottom: 24px;
+			z-index: 10;
+			width: max-content;
+			max-width: calc(100vw - 32px);
+			margin: 0;
+			padding: 12px 18px;
+			border-radius: 12px;
+			background: var(--ink);
+			color: #FFFFFF;
+			font-size: 15px;
+			font-weight: 500;
+			line-height: 1.5;
+			text-align: center;
+			box-shadow: 0 12px 32px rgba(27, 26, 23, 0.2);
+			opacity: 0;
+			transform: translate(-50%, 12px);
+			pointer-events: none;
+			transition: opacity 0.2s, transform 0.2s;
+		}
+
+		.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+		@media (max-width: 720px) {
+			.modes { grid-template-columns: 1fr; margin-top: 32px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after {
+				animation-duration: 0.01ms !important;
+				animation-iteration-count: 1 !important;
+				transition-duration: 0.01ms !important;
+			}
+		}
+	</style>
 </head>
 <body>
-	
-	<div class="main-area-wrapper" style="background-image:url(images/countdown-6-1600x900.jpg);">
-		<div class="main-area center-text" >
-			
-			<div class="display-table">
-				<div class="display-table-cell">
-					
-					<h1 class="title"><b>Comming Soon</b></h1>
-					<p class="desc font-white">Our website is currently undergoing scheduled maintenance.
-						We Should be back shortly. Thank you for your patience.</p>
-					<!--
-					<div id="normal-countdown" data-date="2018/01/01"></div>
-					
-					<a class="notify-btn" href="#"><b>NOTIFY US</b></a>
-					
-					<ul class="social-btn">
-						<li class="list-heading">Follow us for update</li>
-						<li><a href="#"><i class="ion-social-facebook"></i></a></li>
-						<li><a href="#"><i class="ion-social-twitter"></i></a></li>
-						<li><a href="#"><i class="ion-social-googleplus"></i></a></li>
-						<li><a href="#"><i class="ion-social-instagram-outline"></i></a></li>
-						<li><a href="#"><i class="ion-social-pinterest"></i></a></li>
-					</ul>
-					-->
-				</div><!-- display-table -->
-			</div><!-- display-table-cell -->
-		</div><!-- main-area -->
-	</div><!-- main-area-wrapper -->
-	
-	
-	<!-- SCIPTS -->
-	
-	<script src="common-js/jquery-3.1.1.min.js"></script>
-	
-	<script src="common-js/jquery.countdown.min.js"></script>
-	
-	<script src="common-js/scripts.js"></script>
-	
+	<header>
+		<span class="brand">
+			<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+				<path d="M16 31s-11-9.8-11-18.3a11 11 0 0 1 22 0C27 21.2 16 31 16 31z"/>
+				<path class="mark-road" d="M10.5 17.5c3.6 0 2.2-4.8 5.5-4.8s1.9-4.8 5.5-4.8"/>
+			</svg>
+			<span>moto<span class="hl">trail</span><span class="tld">.ge</span></span>
+		</span>
+	</header>
+
+	<svg class="trail" viewBox="0 0 2000 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+		<path class="road" d="M-20 120C150 120 250 70 400 80S600 140 750 128S900 66 1000 70S1120 132 1250 122S1400 60 1560 76S1800 130 2020 104"/>
+		<path class="dots" d="M-20 120C150 120 250 70 400 80S600 140 750 128S900 66 1000 70S1120 132 1250 122S1400 60 1560 76S1800 130 2020 104"/>
+		<g transform="translate(750 128)">
+			<ellipse class="pin-shadow" cx="0" cy="1" rx="8" ry="3"/>
+			<path class="pin-body" d="M0 0C-3 -7 -14 -14 -14 -26A14 14 0 1 1 14 -26C14 -14 3 -7 0 0Z"/>
+			<circle class="pin-dot" cx="0" cy="-26" r="5.5"/>
+		</g>
+		<g transform="translate(1000 70)">
+			<ellipse class="pin-shadow" cx="0" cy="1" rx="8" ry="3"/>
+			<path class="pin-body" d="M0 0C-3 -7 -14 -14 -14 -26A14 14 0 1 1 14 -26C14 -14 3 -7 0 0Z"/>
+			<circle class="pin-dot" cx="0" cy="-26" r="5.5"/>
+		</g>
+		<g class="pin-end" transform="translate(1250 122)">
+			<ellipse class="pin-shadow" cx="0" cy="1" rx="8" ry="3"/>
+			<path class="pin-body" d="M0 0C-3 -7 -14 -14 -14 -26A14 14 0 1 1 14 -26C14 -14 3 -7 0 0Z"/>
+			<circle class="pin-dot" cx="0" cy="-26" r="5.5"/>
+		</g>
+	</svg>
+
+	<main>
+		<span class="badge">მალე</span>
+		<h1>გაიარე გზა — გაუზიარე სხვებს</h1>
+		<p class="lead">მოტომოყვარულების საიტი, სადაც რაიდების გამოცდილებას ერთმანეთს უზიარებთ: მარშრუტებს, ადგილებს, ფოტოებს და შთაბეჭდილებებს.</p>
+
+		<section class="modes" aria-label="საიტის რეჟიმები">
+			<article class="mode">
+				<span class="icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+				</span>
+				<h2>დათვალიერება</h2>
+				<p class="when">რეგისტრაციის გარეშე</p>
+				<p class="text">ნახე სხვების მოგზაურობები.</p>
+				<button type="button" class="btn btn-ghost" data-soon="მოგზაურობები მალე გამოჩნდება — mototrail.ge მზადდება.">ნახე მოგზაურობები</button>
+			</article>
+
+			<article class="mode">
+				<span class="icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6Z"/><path d="M12 6.8v6.2M8.9 9.9h6.2"/></svg>
+				</span>
+				<h2>გაზიარება</h2>
+				<p class="when">ავტორიზაციის შემდეგ</p>
+				<p class="text">დაპოსტე შენი მოგზაურობის ვიზიტები: სად იყავი, რა ნახე, როგორი იყო გზა.</p>
+				<button type="button" class="btn btn-primary" data-soon="შესვლა მალე გაიხსნება — mototrail.ge მზადდება.">შესვლა</button>
+			</article>
+		</section>
+
+		<p class="en" lang="en">A place for riders to share their trips: routes, places, photos and impressions. Browse without an account; sign in to post your own rides. Coming soon.</p>
+	</main>
+
+	<footer>mototrail.ge მზადების პროცესშია.</footer>
+
+	<p class="toast" id="toast" role="status"></p>
+
+	<script>
+		// „მალე“ ღილაკები: ჯერ არაფერი იგზავნება, მხოლოდ შეტყობინება ჩანს
+		const toast = document.getElementById('toast');
+		let hideTimer;
+
+		document.querySelectorAll('[data-soon]').forEach((button) => {
+			button.addEventListener('click', () => {
+				toast.textContent = button.dataset.soon;
+				toast.classList.add('show');
+				clearTimeout(hideTimer);
+				hideTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+			});
+		});
+	</script>
 </body>
 </html>
